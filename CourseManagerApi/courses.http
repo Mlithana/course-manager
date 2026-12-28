@@ -1,0 +1,17 @@
+@host = http://localhost:5025
+
+GET {{host}}/api/courses
+
+###
+
+POST {{host}}/api/courses
+Content-Type: application/json
+
+{ "title": "Databases", "credits": 25 }
+
+###
+
+POST {{host}}/api/courses
+Content-Type: application/json
+
+{ "title": "", "credits": 99 }
