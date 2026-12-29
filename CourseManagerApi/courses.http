@@ -15,3 +15,7 @@ POST {{host}}/api/courses
 Content-Type: application/json
 
 { "title": "", "credits": 99 }
+
+###
+
+DELETE {{host}}/api/courses/1
