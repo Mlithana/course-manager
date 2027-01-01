@@ -1,0 +1,46 @@
+@host = http://localhost:5025
+
+### List all students
+GET {{host}}/api/students
+
+###
+
+### Get one student (change the id)
+GET {{host}}/api/students/1
+
+###
+
+### Create a student (use a new email each time)
+POST {{host}}/api/students
+Content-Type: application/json
+
+{ "firstName": "test4", "lastName": "Mokoena", "email": "test4@example.com", "courseId": 4 }
+
+###
+
+### Invalid student (should return 400)
+POST {{host}}/api/students
+Content-Type: application/json
+
+{ "firstName": "", "lastName": "Test", "email": "not-an-email", "courseId": 1 }
+
+###
+
+### Unknown course (should return 400)
+POST {{host}}/api/students
+Content-Type: application/json
+
+{ "firstName": "Sipho", "lastName": "Dlamini", "email": "sipho@example.com", "courseId": 999 }
+
+###
+
+### Update a student (change the id)
+PUT {{host}}/api/students/1
+Content-Type: application/json
+
+{ "firstName": "Thandi", "lastName": "Mokoena", "email": "thandi@example.com", "courseId": 2 }
+
+###
+
+### Delete a student (change the id)
+DELETE {{host}}/api/students/1

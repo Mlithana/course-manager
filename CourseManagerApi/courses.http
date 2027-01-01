@@ -7,7 +7,7 @@ GET {{host}}/api/courses
 POST {{host}}/api/courses
 Content-Type: application/json
 
-{ "title": "Databases", "credits": 25 }
+{ "title": "Sql", "credits": 20 }
 
 ###
 
@@ -18,4 +18,4 @@ Content-Type: application/json
 
 ###
 
-DELETE {{host}}/api/courses/1
+DELETE {{host}}/api/courses/6

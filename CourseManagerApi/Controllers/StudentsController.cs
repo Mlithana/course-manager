@@ -26,20 +26,35 @@ public class StudentsController(AppDbContext db) : ControllerBase
     [HttpPost]
     public async Task<ActionResult<StudentDto>> Create(StudentInput input)
     {
-        if (!await db.Courses.AnyAsync(c => c.Id == input.CourseId)) return BadRequest("Unknown course.");
-        var s = new Student { FirstName = input.FirstName, LastName = input.LastName, Email = input.Email, CourseId = input.CourseId };
+        var course = await db.Courses.FindAsync(input.CourseId);
+        if (course is null) return BadRequest("Unknown course.");
+
+        var s = new Student
+        {
+            FirstName = input.FirstName,
+            LastName = input.LastName,
+            Email = input.Email,
+            CourseId = input.CourseId
+        };
         db.Students.Add(s);
         await db.SaveChangesAsync();
-        return CreatedAtAction(nameof(Get), new { id = s.Id },
-            new StudentDto(s.Id, s.FirstName, s.LastName, s.Email, s.CourseId, null));
-    }
 
+        return CreatedAtAction(nameof(Get), new { id = s.Id },
+            new StudentDto(s.Id, s.FirstName, s.LastName, s.Email, s.CourseId, course.Title));
+    }
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(int id, StudentInput input)
     {
         var s = await db.Students.FindAsync(id);
         if (s is null) return NotFound();
-        s.FirstName = input.FirstName; s.LastName = input.LastName; s.Email = input.Email; s.CourseId = input.CourseId;
+
+        if (!await db.Courses.AnyAsync(c => c.Id == input.CourseId))
+            return BadRequest("Unknown course.");
+
+        s.FirstName = input.FirstName;
+        s.LastName = input.LastName;
+        s.Email = input.Email;
+        s.CourseId = input.CourseId;
         await db.SaveChangesAsync();
         return NoContent();
     }
@@ -49,6 +64,7 @@ public class StudentsController(AppDbContext db) : ControllerBase
     {
         var s = await db.Students.FindAsync(id);
         if (s is null) return NotFound();
+
         db.Students.Remove(s);
         await db.SaveChangesAsync();
         return NoContent();
